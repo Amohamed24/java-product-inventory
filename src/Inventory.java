@@ -1,4 +1,6 @@
 import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.Scanner;
 
 public class Inventory {
     
@@ -12,52 +14,69 @@ public class Inventory {
         products.add(new Product("Bread", 12.0, 2));
         products.add(new Product("Flour", 12.0, 2));
         products.add(new Product("Sugar", 12.0, 2));
-
     }
 
     void listAllProducts() {
-        System.out.println("Here are all the products: " + products);
-
         if(products.isEmpty()) {
             System.out.println("There are no products left in the store");
         } else {
+            System.out.println("\nAvailable products: ");
             for (Product product : products) {
                 System.out.println("-" + product);
             }
         }
     }
 
-    void addProduct()  {
+    // add scanner to parameter instead of referencing from main
+    void addProduct(Scanner scanner)  {
         System.out.println("What product do you want to add?: ");
         String name = Main.scanner.nextLine();
 
         System.out.println("What is the price of " + name + "?");
-        Double price = Main.scanner.nextDouble();
+        double price;
+
+        try {
+            price = Double.parseDouble(scanner.nextLine());
+        } catch (NumberFormatException e) {
+            System.out.println("Invalid price!");
+            return;
+        }
 
         System.out.println("How many are available?: ");
-        int quantity = Main.scanner.nextInt();
+        int quantity;
 
+        try {
+            quantity = Integer.parseInt(scanner.nextLine());
+        } catch (NumberFormatException e) {
+            System.out.println("Invalid quantity!");
+            return;
+        }
 
         products.add(new Product(name, price, quantity));
         System.out.println(name + " was added to the store!");
-        System.out.println("Current products in store now: " + products);
     }
     
-    void removeProduct() {
+    void removeProduct(Scanner scanner) {
         System.out.println("Which product do you want to remove?: ");
-        String remove = Main.scanner.nextLine();
+        String remove = scanner.nextLine();
 
-        if (products.contains(remove)) {
-            System.out.println("You've removed " + remove);
+        // need to use iterator since removing an item from list
+        Iterator<Product> iterator = products.iterator();
 
-            products.remove(remove);
-            System.out.println("Here's updated products: " + products);
-        } else {
-            System.out.println("\nInvalid. Select one product please");
-            System.out.println(products);
+        // need to search by matching to products name
+        boolean found = false;
+        while(iterator.hasNext()) {
+            Product product = iterator.next();
+            if(product.getName().equalsIgnoreCase(remove)) {
+                products.remove(product);
+                found = true;
+                System.out.println(remove + " was removed!");
+                break;
+            }
+        }
+
+        if(!found) {
+            System.out.println("No product was found: " + remove);
         }
     }
-    
-
-    
 }
