@@ -12,7 +12,6 @@ public class Main {
         System.out.println("What's your name?: ");
         String name = scanner.nextLine();
 
-
         while (true) {
             System.out.println("\nPlease select one of the options below: ");
             System.out.println("1) to view all products");
@@ -23,7 +22,7 @@ public class Main {
             String input = scanner.nextLine();
 
             if(input.equalsIgnoreCase("q")) {
-                System.out.println("Thanks for using Product Inventory System " + name);
+                System.out.println("Thanks for using Product Inventory System " + name + "!");
                 break;
             }
 
@@ -31,16 +30,15 @@ public class Main {
             try {
                 choice = Integer.parseInt(input);
             } catch (NumberFormatException e) {
-                System.out.println("Invalid!");
+                System.out.println("Invalid! Please enter 1, 2, or 3.");
                 continue;
             }
 
             switch(choice) {
                 case 1 -> inventory.listAllProducts();
-                case 2 -> inventory.addProduct();
-                case 3 -> inventory.removeProduct();
-                default ->
-                    System.out.println("Invalid! Please select either 1, 2 or 3");
+                case 2 -> inventory.addProduct(scanner);
+                case 3 -> inventory.removeProduct(scanner);
+                default -> System.out.println("Invalid! Please select either 1, 2 or 3");
             }
         }
         scanner.close();
